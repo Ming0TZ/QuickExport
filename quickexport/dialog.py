@@ -41,6 +41,9 @@ STEP_W, STEP_H, STEP_GAP = 22, 20, 6  # - and +, side by side in the middle, and
 LINK_PAD = 8  # around 设置, inside the part that lights up under the mouse
 RADIUS = 4  # of the round corners
 TILE, STEP, LINK = "tile", "step", "link"  # the kinds of Button
+# The export buttons' font. Cinema 4D 2023 and 2024 hide the big font in their preferences and draw nothing in it;
+# 2026 has it. Earlier versions, and 2025, which could not be tried, use bold like the panel's title.
+TILE_FONT = c4d.FONT_BIG if c4d.GetC4DVersion() >= 2026000 else c4d.FONT_BOLD
 
 
 def load_icon(name):
@@ -326,7 +329,7 @@ class Button(_Area):
         self.left_of_middle = left_of_middle
 
     def _font(self):
-        self.DrawSetFont(c4d.FONT_BIG if self.kind == TILE else c4d.FONT_STANDARD)
+        self.DrawSetFont(TILE_FONT if self.kind == TILE else c4d.FONT_STANDARD)
         return self.DrawGetTextWidth(self.name), self.DrawGetFontHeight()
 
     def GetMinSize(self):
@@ -376,7 +379,7 @@ class Button(_Area):
             _round_block(self, left, top, right, bottom, color)
         else:
             _round_block(self, left, top, right, bottom, _lighter(_color(c4d.COLOR_BGGADGET), 22 if self.lit else 0))
-        font = c4d.FONT_BIG if self.kind == TILE else c4d.FONT_STANDARD
+        font = TILE_FONT if self.kind == TILE else c4d.FONT_STANDARD
         _text_in(self, self.name, font, c4d.COLOR_TEXT_BUTTON, left, top, right - left + 1, bottom - top + 1)
 
 

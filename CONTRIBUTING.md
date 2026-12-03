@@ -16,7 +16,9 @@ quickexport/
 res/icons/                命令图标（64×64，C4D 按 32×32 显示）
 tests/                    测试
 tools/make_icons.py       重新生成图标
+tools/make_release.py     生成给别人下载的安装包
 docs/images/              README 里的截图
+docs/使用说明.txt         放进安装包的使用说明，用记事本就能看
 ```
 
 三条界线，改代码时请保持：
@@ -77,6 +79,7 @@ python -m pyflakes quickexport tests tools quick_export.pyp
 - **`PLUGINFLAG_HIDEPLUGINMENU`**：带这个标记的命令不在扩展菜单里显示，但照样能用，Shift+C 也搜得到。一个插件只剩一个可见命令时，它直接出现在扩展菜单里，不套子菜单
 - **C4D 自带的按钮拉高以后会变成圆胶囊**，所以按钮自己画
 - **C4D 2023 没有画圆角矩形的函数**，所以圆角是逐个像素混色画出来的
+- **C4D 2023、2024 用大号字（`FONT_BIG`）什么也画不出来**：这两版的首选项里，“大字体”那一项被注释掉了（`prefsinterface.res`），大号字没有配好。所以导出按钮只在 2026 起用 `FONT_BIG`，更早的版本用 `FONT_BOLD`（`dialog.TILE_FONT`）。2025 没测过，为了保险也用粗体
 - **C4D 自带的输入框不能让字居中，也不能改字号**，所以输入框自己画
 - **键盘事件**：字母键的 `BFM_INPUT_CHANNEL` 是大写字母的编码，`BFM_INPUT_ASC` 是打出的字；输入法上屏的字，编码是 229。`InputEvent` 返回 `True`，这个键就不会再触发 C4D 的快捷键
 - **鼠标移到一块上**：C4D 会发 `BFM_GETCURSORINFO`，里面的 `BFM_DRAG_SCREENX`、`BFM_DRAG_SCREENY` 是屏幕坐标
@@ -106,4 +109,5 @@ python tools/make_icons.py "RobotoCondensed[wght].ttf 的路径"
 1. **换成正式的插件 ID**。`quick_export.pyp` 里现在是 Maxon 留给测试用的公用 ID，两个插件用了同一个 ID，后加载的那个就注册不上。在 https://plugincafe.maxon.net/c4dpluginid_cp 免费申请 7 个，替换 `EXPORT_COMMANDS`、`PROJECT_COMMAND`、`PANEL_COMMAND` 和 `SETTINGS_COMMAND`，再把 `tests/c4d_checks.py` 里对应的编号一起改掉
 2. 跑一遍上面的两种测试
 3. 在 `CHANGELOG.md` 里写上版本号和日期
-4. 把整个文件夹压成 zip，作为发布包
+4. 运行 `python tools/make_release.py 版本号`，生成 `dist/QuickExport-版本号.zip`。里面是 `使用说明.txt`（来自 `docs/使用说明.txt`）和一个只装插件文件的 `QuickExport` 文件夹，不带测试和开发工具。`docs/使用说明.txt` 里的说明要和 README 保持一致
+5. 在 GitHub 上新建 Release，标签写 `v版本号`，上传这个 zip

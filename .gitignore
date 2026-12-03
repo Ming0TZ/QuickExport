@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 
+# Release packages (tools/make_release.py)
+dist/
+
 # Editors
 .vscode/
 .idea/
