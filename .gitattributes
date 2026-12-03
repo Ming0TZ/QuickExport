@@ -1,0 +1,7 @@
+# Text files are stored with LF in the repository and checked out with each system's own line endings.
+* text=auto
+
+# A .pyp file is a Python file that Cinema 4D loads as a plugin.
+*.pyp text diff=python linguist-language=Python
+
+*.png binary

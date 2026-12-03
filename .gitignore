@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors
+.vscode/
+.idea/
+
+# Windows and macOS
+Thumbs.db
+desktop.ini
+.DS_Store
